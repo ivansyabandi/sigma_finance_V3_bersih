@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6fa;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Token desain bergaya SIGMA. Dipakai lewat utility Tailwind (bg-brand,
+   text-ink, border-line, rounded-card, shadow-card, ...) supaya warna dan
+   bayangan tidak lagi ditulis sebagai hex inline berulang di tiap komponen. */
+@theme {
+  --color-brand: #2952e3;
+  --color-brand-hover: #2145c7;
+  --color-brand-soft: #e8eefc;
+  /* Navy wordmark SIGMA dan teks footer sidebar. Sebelumnya ditulis sebagai
+     hex inline #1a3479 di Shell.tsx. */
+  --color-brand-deep: #1e3a8a;
+  --color-good-soft: #e7f6ee;
+  --color-bad-soft: #fdeaea;
+  /* Tinta tile statistik bernada "netral". SIGMA memakai blok abu-abu tipis,
+     bukan putih, supaya keempat tile terbaca sebagai satu deret. */
+  --color-netral-soft: #f1f3f7;
+  /* Palet dokumen laporan cetak (tombol "Cetak / PDF"). Garis tabelnya biru
+     keabu-abuan dan baris judul/totalnya biru muda, mengikuti bentuk laporan
+     keuangan resmi. */
+  --color-report-line: #8fa9d4;
+  --color-report-head: #dce6f5;
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-line: #e8ebf1;
+  --color-ink: #0f172a;
+  --color-ink-soft: #64748b;
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Tabel data (transaksi, review, pengaturan, dst.): sel diberi jarak lega
+   supaya teks antar kolom tidak berdempetan. Berada di layer components agar
+   utilitas Tailwind (py-*, text-right, w-*) tetap bisa menimpanya. */
+@layer components {
+  .tabel-rapi th,
+  .tabel-rapi td {
+    padding: 0.7rem 0.9rem;
+    vertical-align: top;
+  }
+  .tabel-rapi thead th {
+    white-space: nowrap;
+    background: var(--color-netral-soft);
+    font-weight: 700;
+  }
+  .tabel-rapi thead th:first-child {
+    border-top-left-radius: 0.6rem;
+  }
+  .tabel-rapi thead th:last-child {
+    border-top-right-radius: 0.6rem;
+  }
+  .tabel-rapi tbody tr:hover {
+    background: #f8fafc;
+  }
+}
+
+/* Tabel gaya dokumen laporan (meniru PDF hasil Generate Report): tanpa warna latar, garis hitam di atas dan bawah header,
+   baris rinci menjorok, garis tunggal di atas jumlah, garis ganda di bawah total akhir. Font dan warna mengikuti web. */
+@layer components {
+  .tabel-dokumen {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .tabel-dokumen thead th {
+    padding: 0.5rem 0.6rem;
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+    font-weight: 700;
+    text-align: left;
+    vertical-align: bottom;
+  }
+  .tabel-dokumen tbody tr:last-child td {
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .tabel-dokumen td {
+    padding: 0.28rem 0.6rem;
+    vertical-align: top;
+  }
+  .tabel-dokumen .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tabel-dokumen .tengah {
+    text-align: center;
+  }
+  .tabel-dokumen .sec td {
+    padding-top: 0.9rem;
+    font-weight: 700;
+  }
+  .tabel-dokumen .line td:first-child {
+    padding-left: 1.6rem;
+  }
+  .tabel-dokumen .sub td,
+  .tabel-dokumen .tot td {
+    font-weight: 700;
+  }
+  .tabel-dokumen .sub td:first-child {
+    padding-left: 1.6rem;
+  }
+  .tabel-dokumen .garis {
+    border-top: 1px solid var(--color-ink);
+  }
+  .tabel-dokumen .ganda {
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 3px double var(--color-ink);
+  }
+  .tabel-dokumen .kode {
+    margin-right: 0.6rem;
+    font-size: 0.7rem;
+    color: var(--color-ink-soft);
+  }
+  .tabel-dokumen tbody tr:hover {
+    background: #f8fafc;
+  }
+  .tabel-dokumen tr.sec:hover {
+    background: transparent;
+  }
+}
+
+/* Bilah menu ikon: bisa digeser mendatar bila layar sempit, tanpa bilah gulir tebal. */
+.gulir-halus {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+::selection {
+  background: rgba(41, 82, 227, 0.15);
+}
+
+/* Dokumen laporan cetak (tombol "Cetak / PDF"). Judulnya memakai serif supaya
+   terbaca sebagai dokumen resmi, bukan sebagai layar aplikasi. */
+.dokumen-serif {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Ukuran kertas ditetapkan supaya hasil "Simpan sebagai PDF" sama di semua
+   mesin, tidak bergantung pengaturan printer masing-masing pengguna. */
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  main,
+  .bg-canvas {
+    background: #fff !important;
+  }
+  /* Kartu SIGMA tidak bergaris dan hanya bersandar pada bayangan; di atas
+     kertas keduanya hilang, jadi di mode cetak kartu diberi garis rambut. */
+  .rounded-card,
+  .rounded-xl,
+  .rounded-lg {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  .lg\:grid-cols-4,
+  .xl\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+  /* Laba rugi mulai di halaman baru, tidak menempel di bawah neraca. */
+  .dokumen-halaman {
+    break-before: page;
+  }
+}

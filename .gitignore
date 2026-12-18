@@ -1,0 +1,72 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (keep templates trackable, never commit local secrets)
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/lib/generated/prisma
+
+# data lokal (jangan di-commit)
+/acuan/
+/cadangan/
+/data_uji_v7/
+/data_dokumen/
+
+# berkas lokal hasil generate dan logo (jangan di-commit)
+/data_laporan/
+/data_aset/
+
+# lokal, jangan di-commit
+/video_pitching/
+/.claude/settings.local.json
+__pycache__/
+.~lock*
+/Revisi Lanjutan Sigma Finance V2
+
+# tidak ikut di-upload
+/briefing
+/.agents/
+/.claude/
+/.cursor/
+/.devin/
+/.windsurf/
+/node_modules
